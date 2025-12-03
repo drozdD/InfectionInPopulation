@@ -21,7 +21,7 @@ public class Simulation {
     private final Caretaker caretaker = new Caretaker();
 
     // Simulation parameters
-    private static final int INITIAL_POPULATION = 50;
+    private static final int INITIAL_POPULATION = 100;
     private static final double SPAWN_RATE = 0.5;
     private double timeSinceLastSpawn = 0;
 
@@ -39,7 +39,7 @@ public class Simulation {
     public void step(double dt) {
         // Spawn new individuals
         timeSinceLastSpawn += dt;
-        if (timeSinceLastSpawn > 0.7) {
+        if (timeSinceLastSpawn > 0.35) {
             if (random.nextDouble() < SPAWN_RATE) {
                 spawnIndividual();
                 timeSinceLastSpawn = 0;
@@ -81,20 +81,13 @@ public class Simulation {
         Individual newInd = new Individual(x, y);
 
         // 10% chance to be infected upon entry
-        if (random.nextDouble() < 0.10) {
+        if (random.nextDouble() < 0.20) {
             if (random.nextBoolean()) {
                 newInd.setState(new InfectedSymptomaticState());
             } else {
                 newInd.setState(new InfectedAsymptomaticState());
             }
         }
-
-        // Also maybe some are immune? Instructions say:
-        // "Rozważyć dwa przypadki: początkowa populacja... nie posiadają odporności OR
-        // część... posiada odporność"
-        // We can make this configurable or random. Let's add a small chance for
-        // immunity for variety.
-        // Or maybe strictly follow "initial population... no immunity" for now.
 
         population.add(newInd);
     }

@@ -21,7 +21,7 @@ public class Individual {
     public Individual(double x, double y) {
         this.position = new Vector2D(x, y);
         double angle = random.nextDouble() * 2 * Math.PI;
-        double speed = random.nextDouble() * 2.5;
+        double speed = random.nextDouble() * 10;
         this.velocity = new Vector2D(Math.cos(angle) * speed, Math.sin(angle) * speed);
         this.state = new HealthyState(); // Default state
         this.timeInState = 0;
@@ -53,16 +53,13 @@ public class Individual {
                 }
                 this.position = new Vector2D(newX, newY);
             } else {
-                // Leave area - handled by Simulation removing it?
-                // Or we mark it as "removed"
-                // For now let's just let it go out of bounds and Simulation will remove it
                 this.position = new Vector2D(newX, newY);
             }
         } else {
             this.position = new Vector2D(newX, newY);
         }
 
-        // Random velocity change (optional but realistic)
+        // Random velocity change
         if (random.nextDouble() < 0.05) { // 5% chance per update
             double angle = random.nextDouble() * 2 * Math.PI;
             double speed = random.nextDouble() * 25.0;
